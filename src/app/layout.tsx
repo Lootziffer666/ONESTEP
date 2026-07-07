@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Nav from "@/components/Nav";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "One Next Step — Describe your chaos. Get one step.",
-  description: "Describe your chaos in two sentences. Get exactly one next step. Ignore everything else.",
+  title: "Toolbox — Eleven sharp tools for thinking, building, deciding",
+  description: "Prompt Shrinker, README Doctor, MVP Guillotine, Feature Funeral, Decision Compass, Friction Detector, GitHub Landing, AI Stack Recommender, App Stress Test, Copywriter Dice, One Next Step.",
 };
 
 export default function RootLayout({
@@ -27,6 +28,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-neutral-950 text-neutral-50`}
       >
+        <Nav />
         {children}
       </body>
     </html>

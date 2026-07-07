@@ -1,115 +1,124 @@
-"use client";
+import Link from "next/link";
 
-import { useState, FormEvent } from "react";
-
-const STEPS = [
-  "Write the one sentence that defines what done looks like.",
-  "Open a blank document and write the worst possible first paragraph.",
-  "Set a timer for 10 minutes. Do the smallest possible part.",
-  "Delete the three things that don't matter right now.",
-  "Ask one person the one question that unblocks you.",
-  "Draw the ugliest possible diagram of what you're building.",
-  "Write the email you're afraid to send. Don't send it yet.",
-  "Pick the one task that makes the rest irrelevant. Do only that.",
-  "Close every tab except the one that matters right now.",
-  "Say no to the thing you said yes to out of guilt.",
-  "Open the terminal. Run the command you've been avoiding.",
-  "Write down the one number that tells you if this works.",
-  "Cancel the meeting that doesn't have an agenda.",
-  "Move the hardest task to 9 AM tomorrow. Sleep now.",
-  "Delete the file you haven't touched in 6 months.",
-  "Ask: what would I do if I only had 2 hours?",
-  "Send the message you've rewritten 5 times. Send it now.",
-  "Pick one. Ship it. Fix it later.",
+const tools = [
+  {
+    href: "/tools/prompt-shrinker",
+    name: "Prompt Shrinker",
+    tagline: "Paste your prompt. Get 40% of the tokens back.",
+    description: "Removes repetitions, condenses phrasing, preserves meaning. Shows token savings.",
+    icon: "✂️",
+  },
+  {
+    href: "/tools/readme-doctor",
+    name: "README Doctor",
+    tagline: "Paste a GitHub link. Get a diagnosis.",
+    description: "Answers: What does it do? What's missing? Would I understand it? Which files are missing? How presentable is it?",
+    icon: "🩺",
+  },
+  {
+    href: "/tools/mvp-guillotine",
+    name: "MVP Guillotine",
+    tagline: "Describe your idea. Get what to cut and what to keep.",
+    description: "Returns: 'You do NOT build this' and 'This MUST go in MVP'. Your own thinking as a webpage.",
+    icon: "🪓",
+  },
+  {
+    href: "/tools/feature-funeral",
+    name: "Feature Funeral ⚰️",
+    tagline: "List your features. It tells you what to kill.",
+    description: "Says 'Cut it' until only what belongs in v0 remains. Founders need exactly this.",
+    icon: "⚰️",
+  },
+  {
+    href: "/tools/decision-compass",
+    name: "Decision Compass",
+    tagline: "Describe your situation. Get one state. One step.",
+    description: "Maps to: Stable / Adapting / Act Now / Failed. No todo list. No 10 tips. Just one next step.",
+    icon: "🧭",
+  },
+  {
+    href: "/tools/friction-detector",
+    name: "Friction Detector",
+    tagline: "Describe a workflow. Get UX review as chat.",
+    description: "Marks: 🔴 unnecessary clicks, 🟡 context switches, 🟢 automatable spots.",
+    icon: "🔍",
+  },
+  {
+    href: "/tools/github-landing",
+    name: "GitHub Landing Generator",
+    tagline: "Paste a repo link. Get a landing page.",
+    description: "Generates: Hero, FAQ, Features, Screenshot placeholders. Makes open source presentable.",
+    icon: "🚀",
+  },
+  {
+    href: "/tools/ai-stack-recommender",
+    name: "AI Stack Recommender",
+    tagline: "Answer 5 questions. Get your stack.",
+    description: "Recommends: Claude, ChatGPT, Gemini, Kiro, Codex, Figma, GitHub — with reasoning.",
+    icon: "🤖",
+  },
+  {
+    href: "/tools/app-stress-test",
+    name: "App Idea Stress Test",
+    tagline: "Enter description. Get 5 traffic lights.",
+    description: "Rates: Competition, Feasibility, MVP size, Marketability, Risk. No business plan. Just 5 lights.",
+    icon: "🚦",
+  },
+  {
+    href: "/tools/copywriter-dice",
+    name: "Copywriter Dice",
+    tagline: "Enter 3 words. Get 4 ideas.",
+    description: "Returns: Game idea, Story, App idea, Pitch. Your copywriter as a mini-version.",
+    icon: "🎲",
+  },
+  {
+    href: "/tools/one-next-step",
+    name: "One Next Step",
+    tagline: "Describe chaos in 2 sentences. Get 1 step.",
+    description: "No todo app. No project management. Just: 'The one step you should take now.' Then: 'Ignore everything else.'",
+    icon: "🎯",
+  },
 ];
 
-export default function Home() {
-  const [chaos, setChaos] = useState("");
-  const [step, setStep] = useState<string | null>(null);
-  const [submitting, setSubmitting] = useState(false);
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (!chaos.trim() || submitting) return;
-
-    setSubmitting(true);
-    setTimeout(() => {
-      const sentences = chaos.split(/[.!?]+/).filter((s) => s.trim().length > 0);
-      const idx = sentences.length % STEPS.length;
-      setStep(STEPS[idx]);
-      setSubmitting(false);
-    }, 800);
-  };
-
-  const handleReset = () => {
-    setChaos("");
-    setStep(null);
-  };
-
+export default function Landing() {
   return (
-    <main className="min-h-screen flex flex-col items-center justify-center px-4 py-16">
-      <div className="max-w-xl w-full space-y-8">
-        <header className="text-center space-y-2">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-light tracking-tight text-neutral-50">
-            One Next Step
+    <div className="min-h-screen bg-neutral-950 text-neutral-50 pt-14">
+      <main className="max-w-7xl mx-auto px-4 py-16 md:py-24">
+        <header className="text-center max-w-3xl mx-auto mb-16 md:mb-20">
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-light tracking-tight mb-6">
+            Toolbox
           </h1>
-          <p className="text-neutral-400 text-lg max-w-2xl mx-auto">
-            Describe your chaos in two sentences. Get exactly one next step. Ignore everything else.
+          <p className="text-lg md:text-xl text-neutral-400 max-w-2xl mx-auto leading-relaxed">
+            Eleven small, sharp tools for thinking, building, and deciding. Each does one thing well.
           </p>
         </header>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <label htmlFor="chaos" className="sr-only">
-            Your chaos
-          </label>
-          <textarea
-            id="chaos"
-            value={chaos}
-            onChange={(e) => setChaos(e.target.value)}
-            placeholder="Two sentences. Maximum chaos."
-            rows={3}
-            className="w-full bg-neutral-900 border border-neutral-700 rounded-lg px-4 py-4 text-neutral-50 placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-neutral-600 focus:border-transparent resize-none transition-all"
-            maxLength={500}
-            disabled={submitting || !!step}
-          />
-          <p className="text-right text-sm text-neutral-500">
-            {chaos.length}/500
-          </p>
-          <button
-            type="submit"
-            disabled={!chaos.trim() || submitting || !!step}
-            className="w-full bg-neutral-50 hover:bg-neutral-100 active:bg-neutral-200 text-neutral-950 font-medium py-3 px-6 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-neutral-300 focus:ring-offset-2 focus:ring-offset-neutral-950"
-          >
-            {submitting ? "Thinking..." : step ? "Done" : "Give me one step"}
-          </button>
-        </form>
-
-        {step && (
-          <div className="space-y-4 animate-fade-in">
-            <div className="relative">
-              <div className="absolute inset-0 bg-gradient-to-r from-neutral-800 to-neutral-900 rounded-xl p-[1px]" />
-              <div className="relative bg-neutral-950 rounded-xl p-6 md:p-8 border border-neutral-800">
-                <p className="text-2xl md:text-3xl lg:text-4xl font-light text-neutral-100 leading-tight text-center">
-                  {step}
-                </p>
-              </div>
-            </div>
-            <p className="text-center text-neutral-500 text-sm tracking-wide uppercase">
-              Ignore everything else
-            </p>
-            <button
-              onClick={handleReset}
-              className="w-full text-neutral-400 hover:text-neutral-300 text-sm font-medium py-2 transition-colors"
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
+          {tools.map((tool) => (
+            <Link
+              key={tool.href}
+              href={tool.href}
+              className="group relative bg-neutral-900 border border-neutral-800 hover:border-neutral-700 rounded-xl p-6 transition-all hover:shadow-xl hover:shadow-neutral-950/50"
             >
-              Start over
-            </button>
-          </div>
-        )}
+              <div className="flex items-start gap-4">
+                <span className="text-3xl md:text-4xl flex-shrink-0">{tool.icon}</span>
+                <div className="flex-1 min-w-0">
+                  <h2 className="font-medium text-lg md:text-xl text-neutral-50 group-hover:text-neutral-100 transition-colors">
+                    {tool.name}
+                  </h2>
+                  <p className="text-sm text-neutral-400 mt-1 font-mono">{tool.tagline}</p>
+                  <p className="text-sm text-neutral-500 mt-3 line-clamp-3">{tool.description}</p>
+                </div>
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-r from-neutral-800/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity rounded-xl pointer-events-none" />
+            </Link>
+          ))}
+        </div>
 
-        <footer className="text-center text-neutral-600 text-sm pt-8 border-t border-neutral-800">
-          <p>No account. No history. No noise.</p>
+        <footer className="mt-20 text-center text-neutral-500 text-sm border-t border-neutral-800 pt-8">
+          <p>No accounts. No tracking. No noise. Just tools.</p>
         </footer>
-      </div>
-    </main>
+      </main>
+    </div>
   );
 }
